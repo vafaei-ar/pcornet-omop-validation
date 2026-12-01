@@ -21,7 +21,13 @@ from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 # The manuscript-specific correction builders use the same public aggregate inputs.
-from .publication_figures_1_4_reader import figure1_reader, figure4_reader
+from .publication_figures_population import (
+    figure1 as figure1_population,
+    figure3 as figure3_population,
+    figure4 as figure4_population,
+    figure_s4 as figure_s4_population,
+    read_s4 as read_s4_population,
+)
 
 from .publication_figure_paper2026 import (
     DEFAULT_S4,
@@ -819,14 +825,14 @@ def extended3(data: dict) -> plt.Figure:
 
 
 BUILDERS = {
-    MAIN_NAMES[0]: figure1_reader,
+    MAIN_NAMES[0]: figure1_population,
     MAIN_NAMES[1]: figure2_reader,
-    MAIN_NAMES[2]: figure3,
-    MAIN_NAMES[3]: figure4_reader,
+    MAIN_NAMES[2]: figure3_population,
+    MAIN_NAMES[3]: figure4_population,
     EXTENDED_NAMES[0]: extended1,
     EXTENDED_NAMES[1]: extended2_corrected,
     EXTENDED_NAMES[2]: extended3,
-    EXTENDED_NAMES[3]: lambda data: extended4_attribution(read_s4(DEFAULT_S4)),
+    EXTENDED_NAMES[3]: lambda data: figure_s4_population(read_s4_population(DEFAULT_S4)),
 }
 
 
